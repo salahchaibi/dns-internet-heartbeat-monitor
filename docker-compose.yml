@@ -1,0 +1,79 @@
+services:
+
+  vlan10-monitor:
+    build: .
+    container_name: vlan10-monitor
+    restart: unless-stopped
+    environment:
+      VLAN_NAME: "VLAN10"
+      GATEWAY: "192.168.10.1"
+      DNS_SERVER: "192.168.10.1"
+      TEST_DOMAIN: "example.com"
+      TEST_URL: "https://www.cloudflare.com/cdn-cgi/trace"
+      CHECK_INTERVAL: "30"
+      KENER_HEARTBEAT_URL: "${VLAN10_HEARTBEAT_URL}"
+    networks:
+      vlan10:
+        ipv4_address: 192.168.10.10
+
+  vlan20-monitor:
+    build: .
+    container_name: vlan20-monitor
+    restart: unless-stopped
+    environment:
+      VLAN_NAME: "VLAN20"
+      GATEWAY: "192.168.20.1"
+      DNS_SERVER: "192.168.20.1"
+      TEST_DOMAIN: "example.com"
+      TEST_URL: "https://www.cloudflare.com/cdn-cgi/trace"
+      CHECK_INTERVAL: "30"
+      KENER_HEARTBEAT_URL: "${VLAN20_HEARTBEAT_URL}"
+    networks:
+      vlan20:
+        ipv4_address: 192.168.20.10
+
+  vlan30-monitor:
+    build: .
+    container_name: vlan30-monitor
+    restart: unless-stopped
+    environment:
+      VLAN_NAME: "VLAN30"
+      GATEWAY: "192.168.30.1"
+      DNS_SERVER: "192.168.30.1"
+      TEST_DOMAIN: "example.com"
+      TEST_URL: "https://www.cloudflare.com/cdn-cgi/trace"
+      CHECK_INTERVAL: "30"
+      KENER_HEARTBEAT_URL: "${VLAN30_HEARTBEAT_URL}"
+    networks:
+      vlan30:
+        ipv4_address: 192.168.30.10
+
+
+networks:
+
+  vlan10:
+    driver: macvlan
+    driver_opts:
+      parent: eth0.10
+    ipam:
+      config:
+        - subnet: 192.168.10.0/24
+          gateway: 192.168.10.1
+
+  vlan20:
+    driver: macvlan
+    driver_opts:
+      parent: eth0.20
+    ipam:
+      config:
+        - subnet: 192.168.20.0/24
+          gateway: 192.168.20.1
+
+  vlan30:
+    driver: macvlan
+    driver_opts:
+      parent: eth0.30
+    ipam:
+      config:
+        - subnet: 192.168.30.0/24
+          gateway: 192.168.30.1
