@@ -6,7 +6,6 @@ services:
     restart: unless-stopped
     environment:
       VLAN_NAME: "VLAN10"
-      GATEWAY: "192.168.10.1"
       DNS_SERVER: "192.168.10.1"
       TEST_DOMAIN: "example.com"
       TEST_URL: "https://www.cloudflare.com/cdn-cgi/trace"
@@ -15,6 +14,7 @@ services:
     networks:
       vlan10:
         ipv4_address: 192.168.10.10
+        gw_priority: 100
 
   vlan20-monitor:
     build: .
@@ -22,7 +22,6 @@ services:
     restart: unless-stopped
     environment:
       VLAN_NAME: "VLAN20"
-      GATEWAY: "192.168.20.1"
       DNS_SERVER: "192.168.20.1"
       TEST_DOMAIN: "example.com"
       TEST_URL: "https://www.cloudflare.com/cdn-cgi/trace"
@@ -31,14 +30,13 @@ services:
     networks:
       vlan20:
         ipv4_address: 192.168.20.10
-
+        gw_priority: 100
   vlan30-monitor:
     build: .
     container_name: vlan30-monitor
     restart: unless-stopped
     environment:
       VLAN_NAME: "VLAN30"
-      GATEWAY: "192.168.30.1"
       DNS_SERVER: "192.168.30.1"
       TEST_DOMAIN: "example.com"
       TEST_URL: "https://www.cloudflare.com/cdn-cgi/trace"
@@ -47,6 +45,7 @@ services:
     networks:
       vlan30:
         ipv4_address: 192.168.30.10
+        gw_priority: 100
 
 
 networks:
