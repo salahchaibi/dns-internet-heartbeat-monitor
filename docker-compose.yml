@@ -7,7 +7,6 @@ services:
     environment:
       VLAN_NAME: "VLAN10"
       DNS_SERVER: "192.168.10.1"
-      TEST_DOMAIN: "example.com"
       TEST_URL: "https://www.cloudflare.com/cdn-cgi/trace"
       CHECK_INTERVAL: "30"
       KENER_HEARTBEAT_URL: "${VLAN10_HEARTBEAT_URL}"
@@ -23,7 +22,6 @@ services:
     environment:
       VLAN_NAME: "VLAN20"
       DNS_SERVER: "192.168.20.1"
-      TEST_DOMAIN: "example.com"
       TEST_URL: "https://www.cloudflare.com/cdn-cgi/trace"
       CHECK_INTERVAL: "30"
       KENER_HEARTBEAT_URL: "${VLAN20_HEARTBEAT_URL}"
@@ -38,7 +36,6 @@ services:
     environment:
       VLAN_NAME: "VLAN30"
       DNS_SERVER: "192.168.30.1"
-      TEST_DOMAIN: "example.com"
       TEST_URL: "https://www.cloudflare.com/cdn-cgi/trace"
       CHECK_INTERVAL: "30"
       KENER_HEARTBEAT_URL: "${VLAN30_HEARTBEAT_URL}"
