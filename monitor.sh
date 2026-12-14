@@ -13,7 +13,7 @@ log() {
 
 resolve_dns() {
     nslookup "$1" "$DNS_SERVER" 2>/dev/null |
-        awk '/^Address: / && $2 !~ /#/ { ip=$2 } END { print ip }'
+        awk '/^Address: / && $2 ~ /^[0-9]+\./ { ip=$2 } END { print ip }'
 }
 
 while true; do
@@ -42,6 +42,7 @@ while true; do
     # HTTPS test using the resolved IP
     if [ "$DNS_OK" = "1" ]; then
         if curl \
+            --ipv4 \
             --resolve "${URL_HOST}:${URL_PORT}:${URL_IP}" \
             --fail \
             --silent \
