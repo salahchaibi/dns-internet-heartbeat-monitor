@@ -12,7 +12,7 @@ log() {
 }
 
 resolve_dns() {
-    nslookup "$1" "$DNS_SERVER" 2>/dev/null |
+    nslookup -type=A "$1" "$DNS_SERVER" 2>/dev/null |
         awk '/^Address: / && $2 ~ /^[0-9]+\./ { ip=$2 } END { print ip }'
 }
 
